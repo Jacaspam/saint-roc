@@ -1,5 +1,5 @@
 'use strict';
-const prefix='saint-roc-'+self.registration.scope+'-',CACHE=prefix+'v2.0.0';
+const prefix='saint-roc-'+self.registration.scope+'-',CACHE=prefix+'v2.0.1';
 const files=['./','./index.html','./app.js','./config.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(files.map(u=>new Request(u,{cache:'reload'}))))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
